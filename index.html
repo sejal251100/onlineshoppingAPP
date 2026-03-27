@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Account | ShopEasy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+
+    
+    background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url("sas.jpg");
+
+    background-size:cover;
+    background-position:left;
+    background-repeat:no-repeat;
+
+    height:800px;
+    width: 900px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Form box */
+.container{
+    background:#fff;
+    width:380px;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#ff9800;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:10px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e68900;
+}
+
+/* Footer */
+.footer-text{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.footer-text a{
+    color:#ff9800;
+    text-decoration:none;
+}
+
+/* Error */
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter full name">
+    </div>
+
+    <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirm">
+        <div class="error" id="error"></div>
+    </div>
+
+    
+
+    <div class="footer-text">
+        Already have an account?
+        
+        <a href="home page.html"><button>login</button></a>
+    </div>
+</div>
+
+<script>
+function createAccount(){
+    let pass = document.getElementById("password").value;
+    let confirmPass = document.getElementById("confirm").value;
+    let error = document.getElementById("error");
+
+    if(pass !== confirmPass){
+        error.innerText = "Password does not match!";
+    }else{
+        error.innerText = "";
+        alert("Account Created Successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
